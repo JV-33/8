@@ -1,0 +1,16 @@
+version: '3.9'
+services:
+  arbitrage-bot:
+    build: .
+    environment:
+      - PYTHONUNBUFFERED=1
+    volumes:
+      - ./:/app
+    ports:
+      - "8000:8000"
+    healthcheck:
+      test: ["CMD", "poetry", "run", "python", "-m", "pytest", "-k", "simulator"]
+      interval: 1m
+      timeout: 30s
+      retries: 3
+    command: ["poetry", "run", "python", "-m", "app.cli", "--config", "config.example.yaml", "--paper"]

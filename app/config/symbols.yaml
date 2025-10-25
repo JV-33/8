@@ -1,0 +1,7 @@
+symbols:
+  - name: EURUSD
+    aliases: ["EUR/USD", "EUR-USD"]
+  - name: GBPUSD
+    aliases: ["GBP/USD", "GBP-USD"]
+  - name: USDJPY
+    aliases: ["USD/JPY", "USD-JPY"]

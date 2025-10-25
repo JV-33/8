@@ -1,0 +1,32 @@
+[tool.poetry]
+name = "fx-arb-bot"
+version = "0.1.0"
+description = "Low-latency Forex Arbitrage Bot"
+authors = ["Auto Generated <auto@example.com>"]
+readme = "README.md"
+
+[tool.poetry.dependencies]
+python = "^3.11"
+httpx = {version = "^0.27.0", extras = ["http2"]}
+websockets = "^11.0.3"
+uvloop = {version = "^0.19.0", markers = "sys_platform == 'linux'"}
+pydantic = "^2.5.3"
+pydantic-settings = "^2.1.0"
+orjson = "^3.9.10"
+structlog = "^23.1.0"
+prometheus-client = "^0.17.1"
+
+[tool.poetry.group.dev.dependencies]
+pytest = "^7.4.3"
+pytest-asyncio = "^0.21.1"
+hypothesis = "^6.82.0"
+
+[tool.pytest.ini_options]
+addopts = "-q"
+
+[tool.poetry.scripts]
+fx-arb-bot = "app.cli:main"
+
+[build-system]
+requires = ["poetry-core>=1.5.0"]
+build-backend = "poetry.core.masonry.api"
