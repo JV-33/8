@@ -1,0 +1,28 @@
+brokers:
+  - name: broker_a
+    type: rest
+    base_url: "http://localhost:9001"
+    trading_enabled: true
+  - name: broker_b
+    type: rest_ws
+    base_url: "http://localhost:9002"
+    ws_url: "ws://localhost:9002/ws"
+    trading_enabled: true
+  - name: broker_fix
+    type: fix
+    base_url: "http://localhost:9003"
+    trading_enabled: false
+instruments:
+  - symbol: EURUSD
+    min_edge_bps: 1.5
+    slip_buffer_bps: 0.5
+  - symbol: GBPUSD
+    min_edge_bps: 1.5
+    slip_buffer_bps: 0.5
+  - symbol: USDJPY
+    min_edge_bps: 1.5
+    slip_buffer_bps: 0.5
+max_notional: 100000
+max_daily_loss: 2000
+max_open_seconds: 5
+max_latency_ms: 75
